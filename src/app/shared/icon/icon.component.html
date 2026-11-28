@@ -1,0 +1,60 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  [attr.width]="size"
+  [attr.height]="size"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  [attr.stroke-width]="strokeWidth"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  @for (node of nodes; track $index) {
+    @switch (node.tag) {
+      @case ('path') {
+        <path [attr.d]="node.attrs['d']"></path>
+      }
+      @case ('circle') {
+        <circle
+          [attr.cx]="node.attrs['cx']"
+          [attr.cy]="node.attrs['cy']"
+          [attr.r]="node.attrs['r']"
+        ></circle>
+      }
+      @case ('ellipse') {
+        <ellipse
+          [attr.cx]="node.attrs['cx']"
+          [attr.cy]="node.attrs['cy']"
+          [attr.rx]="node.attrs['rx']"
+          [attr.ry]="node.attrs['ry']"
+        ></ellipse>
+      }
+      @case ('rect') {
+        <rect
+          [attr.x]="node.attrs['x']"
+          [attr.y]="node.attrs['y']"
+          [attr.width]="node.attrs['width']"
+          [attr.height]="node.attrs['height']"
+          [attr.rx]="node.attrs['rx']"
+          [attr.ry]="node.attrs['ry']"
+        ></rect>
+      }
+      @case ('line') {
+        <line
+          [attr.x1]="node.attrs['x1']"
+          [attr.y1]="node.attrs['y1']"
+          [attr.x2]="node.attrs['x2']"
+          [attr.y2]="node.attrs['y2']"
+        ></line>
+      }
+      @case ('polyline') {
+        <polyline [attr.points]="node.attrs['points']"></polyline>
+      }
+      @case ('polygon') {
+        <polygon [attr.points]="node.attrs['points']"></polygon>
+      }
+    }
+  }
+</svg>

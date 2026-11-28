@@ -1,77 +1,78 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-technologies',
   templateUrl: './technologies.component.html',
   styleUrls: ['./technologies.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class TechnologiesComponent {
-  // Categorías y tecnologías
-  technologies = {
-    frontend: {
-      name: 'Frontend',
-      icon: '🎨',
-      items: [
-        { name: 'Angular', color: 'bg-red-600', textColor: 'text-white' },
-        { name: 'TypeScript', color: 'bg-blue-600', textColor: 'text-white' },
-        { name: 'JavaScript', color: 'bg-yellow-500', textColor: 'text-gray-800' },
-        { name: 'HTML5', color: 'bg-orange-600', textColor: 'text-white' },
-        { name: 'CSS3', color: 'bg-blue-500', textColor: 'text-white' },
-        { name: 'Tailwind CSS', color: 'bg-teal-500', textColor: 'text-white' },
-        { name: 'Bootstrap', color: 'bg-purple-600', textColor: 'text-white' },
-      ],
-    },
-    backend: {
+  readonly categories = [
+    {
       name: 'Backend',
-      icon: '⚙️',
+      icon: 'server',
       items: [
-        { name: 'Java', color: 'bg-orange-700', textColor: 'text-white' },
-        { name: 'Spring Boot', color: 'bg-green-700', textColor: 'text-white' },
-        { name: 'Python', color: 'bg-blue-700', textColor: 'text-white' },
-        { name: 'Django', color: 'bg-emerald-700', textColor: 'text-white' },
-        { name: 'FastAPI', color: 'bg-teal-700', textColor: 'text-white' },
-        { name: 'C#', color: 'bg-purple-700', textColor: 'text-white' },
-        { name: 'ASP.NET Core', color: 'bg-indigo-700', textColor: 'text-white' },
+        'Java (Spring Boot, Spring JDBC)',
+        'C# (.NET 8, ASP.NET Core, Dapper, LINQ)',
+        'Python (Django, FastAPI)',
       ],
     },
-    database: {
+    {
+      name: 'Frontend',
+      icon: 'code-xml',
+      items: [
+        'Angular (Formularios reactivos, Optimistic UI)',
+        'Vue',
+        'TypeScript',
+        'JavaScript',
+        'HTML5',
+        'CSS3',
+        'Bootstrap',
+        'Tailwind CSS',
+      ],
+    },
+    {
       name: 'Bases de Datos',
-      icon: '🗄️',
+      icon: 'database',
       items: [
-        { name: 'PostgreSQL', color: 'bg-indigo-600', textColor: 'text-white' },
-        { name: 'MySQL', color: 'bg-sky-600', textColor: 'text-white' },
-        { name: 'SQL Server', color: 'bg-red-700', textColor: 'text-white' },
-        { name: 'SQLite', color: 'bg-blue-800', textColor: 'text-white' },
+        'SQL Server (Stored Procedures, optimización)',
+        'PostgreSQL',
+        'MySQL',
+        'SQLite',
+        'IBM i (AS400 / DB2 for i)',
       ],
     },
-    tools: {
-      name: 'Herramientas',
-      icon: '🛠️',
+    {
+      name: 'Seguridad y Arquitectura',
+      icon: 'shield-check',
       items: [
-        { name: 'Git', color: 'bg-orange-600', textColor: 'text-white' },
-        { name: 'GitHub', color: 'bg-gray-800', textColor: 'text-white' },
-        { name: 'VS Code', color: 'bg-sky-600', textColor: 'text-white' },
-        { name: 'NetBeans', color: 'bg-blue-600', textColor: 'text-white' },
-        { name: 'Netlify', color: 'bg-teal-500', textColor: 'text-white' },
-        { name: 'Vercel', color: 'bg-gray-700', textColor: 'text-white' },
-        { name: 'Postman', color: 'bg-orange-600', textColor: 'text-white' },
-        { name: 'Swagger', color: 'bg-green-600', textColor: 'text-white' },
+        'Autenticación y seguridad con JWT (JSON Web Tokens)',
+        'Clean Architecture',
+        'Patrón Repositorio',
+        'Inyección de Dependencias',
+        'APIs RESTful',
       ],
     },
-    inProgress: {
-      name: 'En Estudio',
-      icon: '📚',
+    {
+      name: 'Herramientas y Entornos',
+      icon: 'wrench',
       items: [
-        { name: 'Docker', color: 'bg-blue-500', textColor: 'text-white' },
-        { name: 'Node.js', color: 'bg-green-600', textColor: 'text-white' },
-        { name: 'Express', color: 'bg-gray-600', textColor: 'text-white' },
+        'Git',
+        'GitHub',
+        'GitLab',
+        'Visual Studio',
+        'VS Code',
+        'IntelliJ IDEA',
+        'NetBeans',
+        'Postman',
+        'Swagger (OpenAPI)',
+        'Microsoft Azure',
+        'Netlify',
+        'Vercel',
+        'Windows',
+        'Linux (Mint, Ubuntu)',
       ],
     },
-  };
-
-  // Obtener las claves para iterar
-  getCategories() {
-    return Object.keys(this.technologies);
-  }
+  ];
 }

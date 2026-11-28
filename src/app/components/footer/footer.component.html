@@ -1,64 +1,82 @@
-<!-- Footer -->
-<footer class="bg-gray-900 text-white">
-  <div class="container mx-auto px-4 py-6">
-    
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
-      <!-- Columna 1: Información personal -->
-      <div class="text-center md:text-left">
-        <h3 class="text-lg font-bold mb-1">Jay Villarreal</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Full Stack Developer especializado en Angular, Spring Boot y bases de datos relacionales.
+<footer class="bg-slate-950 text-slate-400">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-3">
+      <!-- Marca -->
+      <div>
+        <a href="#hero" class="inline-flex items-center gap-3">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-xs font-bold tracking-wide text-slate-900"
+          >
+            JV
+          </span>
+          <span>
+            <span class="block text-sm font-semibold text-white">Jay Villarreal</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+              Full-Stack Developer
+            </span>
+          </span>
+        </a>
+
+        <p class="mt-4 max-w-xs text-sm leading-relaxed">
+          Desarrollador Full-Stack especializado en soluciones seguras, escalables y orientadas al sector financiero.
         </p>
       </div>
 
-      <!-- Columna 2: Enlaces rápidos -->
-      <div class="text-center md:text-left">
-        <h3 class="text-lg font-bold mb-1">Enlaces rápidos</h3>
-        <div class="flex flex-wrap justify-center md:justify-start gap-3">
-          <a *ngFor="let link of quickLinks" 
-             [href]="link.href" 
-             class="text-gray-400 hover:text-blue-400 text-sm transition">
-            {{ link.name }}
-          </a>
-        </div>
+      <!-- Navegación -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+          Navegación
+        </h3>
+        <nav class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2" aria-label="Navegación del pie de página">
+          @for (link of quickLinks; track link.href) {
+            <a
+              [href]="link.href"
+              class="text-sm text-slate-400 transition-colors hover:text-white"
+            >
+              {{ link.name }}
+            </a>
+          }
+        </nav>
       </div>
 
-      <!-- Columna 3: Redes sociales -->
-      <div class="text-center md:text-left">
-        <h3 class="text-lg font-bold mb-1">Conéctate conmigo</h3>
-        <div class="flex justify-center md:justify-start gap-4">
-          <a href="https://github.com/jaydanvilla" 
-             target="_blank" 
-             class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition">
-            <i class="fab fa-github text-white"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/jacob-villarreal-27b2b5294/" 
-             target="_blank" 
-             class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
-            <i class="fab fa-linkedin text-white"></i>
-          </a>
-          <a href="#contact" 
-             class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-700 transition">
-            <i class="fas fa-envelope text-white"></i>
-          </a>
+      <!-- Contacto -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+          Contacto
+        </h3>
+
+        <p class="mt-4 inline-flex items-center gap-2 text-sm">
+          <app-icon name="map-pin" [size]="15" class="text-blue-400"></app-icon>
+          Guayaquil, Ecuador
+        </p>
+
+        <div class="mt-4 flex items-center gap-2">
+          @for (social of socialLinks; track social.name) {
+            <a
+              [href]="social.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="social.name"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <app-icon [name]="social.icon" [size]="17"></app-icon>
+            </a>
+          }
         </div>
-        <p class="text-gray-400 text-xs mt-2">
-          📍 Guayaquil, Ecuador | 💼 Disponible
+
+        <p class="mt-4 text-xs leading-relaxed text-slate-400">
+          Datos de contacto completos disponibles en el CV.
         </p>
       </div>
-
     </div>
 
-    <!-- Línea divisoria -->
-    <div class="border-t border-gray-800 mt-5 pt-3 text-center">
-      <p class="text-gray-400 text-sm">
-        © {{ currentYear }} Jay Villarreal - Full Stack Developer
+    <div
+      class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p class="text-xs">
+        Copyright {{ currentYear }} Jay Villarreal. Todos los derechos reservados.
       </p>
-      <p class="text-gray-500 text-xs mt-1">
-        Angular 21 + Tailwind CSS
-      </p>
+      <p class="text-xs">Angular 22 + Tailwind CSS 4</p>
     </div>
-
   </div>
 </footer>

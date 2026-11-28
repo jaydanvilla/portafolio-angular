@@ -1,0 +1,21 @@
+<div
+  class="loading-screen"
+  [class.is-hidden]="isHidden"
+  [attr.aria-hidden]="isHidden"
+  role="status"
+  aria-live="polite"
+>
+  <div class="flex flex-col items-center">
+    <div class="loading-mark">
+      <span>JV</span>
+    </div>
+
+    <div class="loading-track mt-6">
+      <span class="loading-progress"></span>
+    </div>
+
+    <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-600">
+      Cargando
+    </p>
+  </div>
+</div>

@@ -1,31 +1,42 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-about',
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AboutComponent {
-  // Texto profesional mejorado con tecnologías reales
-  aboutText = `Ingeniero en Ciencias de la Computación con experiencia en desarrollo web Full Stack. Especializado en Angular, Spring Boot y bases de datos relacionales. Apasionado por el código limpio, escalable y las buenas prácticas.`;
+  readonly aboutText =
+    'Desarrollador Full-Stack con experiencia comprobada en el sector financiero. Especializado en el diseño e implementación de soluciones robustas, seguras y escalables, con sólido dominio de Java (Spring Boot), C# (ASP.NET Core) y Angular. Experto en integración de sistemas legados y optimización de Bases de Datos Relacionales.';
 
-  aboutText2 = `Actualmente estoy ampliando mis conocimientos en Docker y Node.js/Express para seguir creciendo como profesional. Busco oportunidades donde pueda aportar valor con código limpio, escalable y buenas prácticas.`;
+  readonly aboutText2 =
+    'He trabajado integrando sistemas legados, optimizando consultas y construyendo interfaces con Angular. Mi enfoque combina Clean Architecture, buenas prácticas y mejora continua para entregar software mantenible y de alto rendimiento.';
 
-  // Datos rápidos (sin autoevaluación de nivel)
-  quickInfo = [
-    { label: '📍 Ubicación', value: 'Guayaquil, Ecuador' },
-    { label: '📱 Teléfono', value: 'Disponible bajo solicitud' },
-    { label: '💼 Disponibilidad', value: 'Inmediata' },
-    { label: '🎯 Rol', value: 'Full Stack Developer' },
+  readonly quickInfo = [
+    { icon: 'map-pin', label: 'Ubicación', value: 'Guayaquil, Ecuador' },
+    { icon: 'briefcase', label: 'Rol', value: 'Desarrollador Full-Stack' },
+    { icon: 'clock', label: 'Disponibilidad', value: 'Inmediata' },
+    { icon: 'target', label: 'Enfoque', value: 'Backend · Frontend · Datos' },
   ];
 
-  // Método para descargar el CV en PDF
-  downloadCV() {
-    const pdfUrl = '/cv_jay_2026.pdf';
+  readonly stack = [
+    'Java',
+    'Spring Boot',
+    'C# / .NET 8',
+    'Angular',
+    'SQL Server',
+    'PostgreSQL',
+    'TypeScript',
+    'Python',
+  ];
 
+  readonly tools = ['Git', 'GitHub', 'GitLab', 'Azure', 'Docker', 'Postman', 'Swagger'];
+
+  downloadCV(): void {
     const link = document.createElement('a');
-    link.href = pdfUrl;
+    link.href = '/cv_jay_2026.pdf';
     link.download = 'Jay_Villarreal_CV_2026.pdf';
     link.target = '_blank';
     document.body.appendChild(link);

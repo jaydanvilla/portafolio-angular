@@ -1,10 +1,16 @@
+<app-loading-screen [isHidden]="!loading()"></app-loading-screen>
+
 <app-header></app-header>
-<app-hero></app-hero>
-<app-about></app-about>
-<app-technologies></app-technologies>
-<app-projects></app-projects>
-<app-education></app-education>
-<app-courses></app-courses>
-<app-in-progress></app-in-progress>
-<app-contact></app-contact>
+
+<main>
+  <app-hero></app-hero>
+  <app-about></app-about>
+  <app-experience></app-experience>
+  <app-technologies></app-technologies>
+  <app-projects></app-projects>
+  <app-education></app-education>
+  <app-in-progress></app-in-progress>
+  <app-contact></app-contact>
+</main>
+
 <app-footer></app-footer>

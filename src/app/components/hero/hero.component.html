@@ -1,186 +1,116 @@
-<!-- Sección Hero -->
-<section
-  id="hero"
-  class="min-h-screen flex items-center bg-gradient-to-br from-slate-50 via-white to-blue-50"
->
-  <div class="container mx-auto px-4 py-12">
-    <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
+<section id="hero" class="relative overflow-hidden bg-slate-50">
+  <div class="hero-glow"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
       <!-- Columna izquierda -->
-      <div class="flex-1 text-center lg:text-left">
-        <!-- Badge animado -->
-        <div
-          class="inline-flex items-center gap-2 mb-4 px-4 py-1.5 bg-blue-500/10 border border-blue-200 rounded-full"
+      <div>
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"
         >
           <span class="relative flex h-2 w-2">
             <span
-              class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
+              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
             ></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
           </span>
-          <span class="text-sm font-medium text-blue-700">Disponible para trabajar</span>
-        </div>
+          Disponible para trabajar
+        </span>
 
-        <!-- Saludo -->
-        <h3 class="text-lg text-gray-500 mb-2 tracking-wide">👋 Hola, soy</h3>
-
-        <!-- Nombre - Versión responsive que funciona en móvil -->
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-2">
-          <span class="block">Jay Jacob</span>
-          <span
-            class="block bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
-            >Villarreal Barcos</span
-          >
-        </h1>
-
-        <!-- Título rotativo / estático -->
-        <div class="inline-block mb-6">
-          <div class="px-4 py-2 bg-gray-100 rounded-lg">
-            <span class="text-xl md:text-2xl font-semibold text-gray-700">
-              🚀 Full Stack Developer
-            </span>
-          </div>
-        </div>
-
-        <!-- Especialidad badges -->
-        <div class="flex flex-wrap gap-2 justify-center lg:justify-start mb-6">
-          <span
-            class="px-3 py-1.5 bg-white shadow-sm text-gray-700 rounded-lg text-sm font-medium border border-gray-200 flex items-center gap-1"
-          >
-            <span class="text-red-500">▲</span> Angular
-          </span>
-          <span
-            class="px-3 py-1.5 bg-white shadow-sm text-gray-700 rounded-lg text-sm font-medium border border-gray-200 flex items-center gap-1"
-          >
-            <span class="text-green-600">●</span> Spring Boot
-          </span>
-          <span
-            class="px-3 py-1.5 bg-white shadow-sm text-gray-700 rounded-lg text-sm font-medium border border-gray-200 flex items-center gap-1"
-          >
-            <span class="text-blue-600">◆</span> PostgreSQL
-          </span>
-          <span
-            class="px-3 py-1.5 bg-white shadow-sm text-gray-700 rounded-lg text-sm font-medium border border-gray-200 flex items-center gap-1"
-          >
-            <span class="text-yellow-600">◆</span> TypeScript
-          </span>
-        </div>
-
-        <!-- Descripción -->
-        <p class="text-gray-600 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed text-lg">
-          Ingeniero en Ciencias de la Computación apasionado por el desarrollo
-          <span class="font-semibold text-blue-600">Full Stack</span>. Especializado en crear
-          aplicaciones web escalables con código limpio y buenas prácticas.
+        <p class="mt-6 text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">
+          Hola, soy
         </p>
 
-        <!-- Botones -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-          <button
-            (click)="scrollToContact()"
-            class="group px-8 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
-          >
-            📩 Contáctame
-            <span class="group-hover:translate-x-1 transition">→</span>
-          </button>
+        <h1 class="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+          Jay Jacob<br />
+          <span class="text-blue-700">Villarreal Barcos</span>
+        </h1>
 
+        <p class="mt-4 text-lg font-semibold text-slate-700">Desarrollador Full-Stack</p>
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
+          {{ summary }}
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          @for (tech of specialties; track tech.label) {
+            <span
+              class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-sm"
+            >
+              <app-icon [name]="tech.icon" [size]="15" class="text-blue-700"></app-icon>
+              {{ tech.label }}
+            </span>
+          }
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800"
+          >
+            Contáctame
+            <app-icon name="arrow-right" [size]="16"></app-icon>
+          </a>
           <a
             href="https://github.com/jaydanvilla"
             target="_blank"
-            class="px-8 py-3 bg-gray-800 text-white font-semibold rounded-xl hover:bg-gray-900 transition-all duration-300 shadow-lg flex items-center justify-center gap-2"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
           >
-            <i class="fab fa-github text-white text-lg"></i>
+            <app-icon name="github" [size]="16"></app-icon>
             GitHub
           </a>
-
           <a
             href="https://www.linkedin.com/in/jacob-villarreal-27b2b5294/"
             target="_blank"
-            class="px-8 py-3 bg-[#0077b5] text-white font-semibold rounded-xl hover:bg-[#006699] transition-all duration-300 shadow-lg flex items-center justify-center gap-2"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
           >
-            <i class="fab fa-linkedin text-white text-lg"></i>
+            <app-icon name="linkedin" [size]="16"></app-icon>
             LinkedIn
           </a>
         </div>
       </div>
 
-      <!-- Columna derecha: Tarjeta profesional -->
-      <div class="flex-1 flex justify-center">
-        <div class="relative">
-          <!-- Círculo decorativo detrás -->
-          <div
-            class="absolute -top-10 -right-10 w-40 h-40 bg-blue-200 rounded-full opacity-20 blur-2xl"
-          ></div>
-          <div
-            class="absolute -bottom-10 -left-10 w-40 h-40 bg-purple-200 rounded-full opacity-20 blur-2xl"
-          ></div>
+      <!-- Columna derecha: tarjeta de perfil -->
+      <div class="lg:justify-self-end">
+        <div
+          class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        >
+          <div class="flex items-center gap-3">
+            <span
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900 text-white"
+            >
+              <app-icon name="user" [size]="22"></app-icon>
+            </span>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Perfil Profesional</h2>
+              <p class="text-xs text-slate-500">Sector financiero · Full-Stack</p>
+            </div>
+          </div>
 
-          <!-- Tarjeta principal -->
-          <div
-            class="relative bg-white rounded-2xl shadow-2xl p-8 border border-gray-100 w-full max-w-md backdrop-blur-sm"
-          >
-            <!-- Ícono superior -->
-            <div class="text-center mb-6">
+          <div class="mt-6 space-y-3">
+            @for (item of profileItems; track item.label) {
               <div
-                class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto shadow-lg"
+                class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5"
               >
-                <svg
-                  class="w-10 h-10 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+                <span
+                  class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-blue-700 ring-1 ring-slate-200"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                  ></path>
-                </svg>
-              </div>
-            </div>
-
-            <h3 class="text-xl font-bold text-center text-gray-800 mb-2">Perfil Profesional</h3>
-            <p class="text-center text-gray-500 text-sm mb-6">
-              Full Stack Developer con enfoque en calidad
-            </p>
-
-            <div class="space-y-4">
-              <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                  <span class="text-xl">🎓</span>
-                </div>
+                  <app-icon [name]="item.icon" [size]="16"></app-icon>
+                </span>
                 <div>
-                  <p class="font-semibold text-gray-800 text-sm">
-                    Ingeniería en Ciencias de la Computación
+                  <p class="text-sm font-semibold text-slate-900">{{ item.label }}</p>
+                  <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                    {{ item.value }}
                   </p>
-                  <p class="text-xs text-gray-500">Universidad Agraria del Ecuador</p>
                 </div>
               </div>
+            }
+          </div>
 
-              <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <span class="text-xl">💼</span>
-                </div>
-                <div>
-                  <p class="font-semibold text-gray-800 text-sm">+3 años desarrollando</p>
-                  <p class="text-xs text-gray-500">Proyectos con Angular + Spring Boot</p>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <span class="text-xl">📍</span>
-                </div>
-                <div>
-                  <p class="font-semibold text-gray-800 text-sm">Guayaquil, Ecuador</p>
-                  <p class="text-xs text-gray-500">Disponibilidad: Inmediata</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Cita -->
-            <div class="mt-6 pt-4 border-t border-gray-100 text-center">
-              <p class="text-xs text-gray-400 italic">"Clean code, scalable solutions"</p>
-            </div>
+          <div class="mt-6 border-t border-slate-200 pt-4">
+            <p class="text-xs italic text-slate-500">Clean code · Soluciones escalables</p>
           </div>
         </div>
       </div>
