@@ -1,9 +1,11 @@
-<section id="about" class="bg-white py-20 sm:py-24">
+<section id="about" class="py-20 sm:py-24 transition-colors duration-300">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    
+    <!-- Encabezado -->
     <div class="mx-auto mb-14 max-w-2xl text-center">
-      <span class="text-xs font-semibold uppercase tracking-[0.22em] text-blue-700">Perfil</span>
-      <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Sobre mí</h2>
-      <p class="mt-4 text-base leading-relaxed text-slate-600">
+      <span class="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-600 dark:text-blue-400">Perfil</span>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">Sobre mí</h2>
+      <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
         Conoce más sobre mi trayectoria y enfoque profesional.
       </p>
     </div>
@@ -11,83 +13,75 @@
     <div class="grid gap-10 lg:grid-cols-5">
       <!-- Texto principal -->
       <div class="lg:col-span-3">
-        <h3 class="text-xl font-bold text-slate-900">Perfil profesional</h3>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">Perfil profesional</h3>
 
-        <p class="mt-4 text-base leading-relaxed text-slate-600">
+        <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
           {{ aboutText }}
         </p>
-        <p class="mt-4 text-base leading-relaxed text-slate-600">
+        <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
           {{ aboutText2 }}
         </p>
 
-        <div class="mt-6 rounded-r-lg border-l-4 border-blue-700 bg-slate-50 p-4">
-          <p class="text-sm italic leading-relaxed text-slate-700">
+        <!-- Cita -->
+        <div class="mt-6 rounded-r-lg border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-slate-800/50 p-5">
+          <p class="text-sm italic leading-relaxed text-slate-700 dark:text-slate-300">
             "El código limpio, escalable y la mejora continua son mi filosofía de trabajo."
           </p>
         </div>
 
+        <!-- Botón CV -->
         <div class="mt-8">
           <button
             type="button"
             (click)="downloadCV()"
-            class="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800"
+            class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-blue-700 hover:shadow-md hover:-translate-y-0.5"
           >
             <app-icon name="download" [size]="17"></app-icon>
             Descargar CV (PDF)
           </button>
-          <p class="mt-2 text-xs text-slate-500">
+          <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
             Incluye experiencia, formación y datos de contacto.
           </p>
         </div>
       </div>
 
-      <!-- Información rápida -->
+      <!-- Información rápida (Tarjeta Premium) -->
       <div class="lg:col-span-2">
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 class="text-base font-bold text-slate-900">Información rápida</h3>
+        <div class="premium-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-6 shadow-sm transition-all duration-500 hover:shadow-xl hover:-translate-y-1">
+          <h3 class="text-base font-bold text-slate-900 dark:text-slate-50">Información rápida</h3>
 
-          <div class="mt-4 space-y-3">
+          <div class="mt-4 space-y-4">
             @for (info of quickInfo; track info.label) {
-              <div class="flex items-start gap-3">
-                <span
-                  class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-50 text-blue-700 ring-1 ring-slate-200"
-                >
-                  <app-icon [name]="info.icon" [size]="15"></app-icon>
+              <div class="group flex items-start gap-3">
+                <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100 transition-colors group-hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-500/20 dark:group-hover:bg-indigo-500/20">
+                  <app-icon [name]="info.icon" [size]="16"></app-icon>
                 </span>
                 <div>
-                  <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
-                    {{ info.label }}
-                  </p>
-                  <p class="text-sm font-medium text-slate-700">{{ info.value }}</p>
+                  <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{{ info.label }}</p>
+                  <p class="text-sm font-medium text-slate-900 dark:text-slate-200">{{ info.value }}</p>
                 </div>
               </div>
             }
           </div>
 
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Stack principal
-            </h4>
+          <!-- Stack -->
+          <div class="mt-6 border-t border-slate-200 dark:border-slate-800 pt-5">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Stack principal</h4>
             <div class="mt-3 flex flex-wrap gap-2">
               @for (tech of stack; track tech) {
-                <span
-                  class="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700"
-                >
+                <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-blue-500/50 dark:hover:bg-blue-500/10 dark:hover:text-blue-400">
                   {{ tech }}
                 </span>
               }
             </div>
           </div>
 
-          <div class="mt-5 border-t border-slate-200 pt-5">
-            <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Herramientas
-            </h4>
+          <!-- Herramientas -->
+          <div class="mt-5 border-t border-slate-200 dark:border-slate-800 pt-5">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Herramientas</h4>
             <div class="mt-3 flex flex-wrap gap-2">
               @for (tool of tools; track tool) {
-                <span
-                  class="inline-flex items-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600"
-                >
+                <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-blue-500/50 dark:hover:bg-blue-500/10 dark:hover:text-blue-400">
                   {{ tool }}
                 </span>
               }

@@ -9,7 +9,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class HeroComponent {
   readonly summary =
-    'Desarrollador Full-Stack con experiencia comprobada en el sector financiero. Especializado en el diseño e implementación de soluciones robustas, seguras y escalables, con sólido dominio de Java (Spring Boot), C# (ASP.NET Core) y Angular. Experto en integración de sistemas legados y optimización de Bases de Datos Relacionales.';
+    'Desarrollador Full-Stack con experiencia comprobada en el sector financiero. Me especializo en construir soluciones robustas y escalables utilizando Java (Spring Boot), C# (.NET) y Angular. Apasionado por el código limpio, la optimización de bases de datos relacionales y la integración de sistemas seguros.';
 
   readonly specialties = [
     { label: 'Angular', icon: 'code-xml' },

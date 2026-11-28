@@ -1,22 +1,29 @@
 <header
-  class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md transition-shadow"
-  [class.shadow-sm]="isScrolled"
+  class="fixed top-0 left-0 w-full z-50 pt-3 sm:pt-4 transition-all duration-300 pointer-events-none"
 >
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <div class="flex h-16 items-center justify-between gap-4">
-      <!-- Marca -->
-      <a href="#hero" class="flex items-center gap-3">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pointer-events-auto">
+    <!-- Contenedor de la píldora -->
+    <div
+      class="flex h-16 items-center justify-between gap-4 rounded-2xl px-4 sm:px-6 transition-all duration-500"
+      [ngClass]="
+        isScrolled
+          ? 'bg-white/20 dark:bg-slate-950/30 backdrop-blur-2xl border border-white/30 dark:border-slate-700/30 shadow-[0_8px_32px_rgba(0,0,0,0.08)]'
+          : 'bg-transparent border border-transparent'
+      "
+    >
+      <!-- Marca (Logo JV con Gradiente) -->
+      <a href="#hero" class="flex items-center gap-3 group">
         <span
-          class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold tracking-wide text-white"
+          class="flex h-9 w-9 items-center justify-center rounded-lg bg-linear-to-br from-blue-600 to-indigo-600 text-xs font-bold tracking-wide text-white shadow-md shadow-blue-500/20 transition-transform duration-300 group-hover:scale-105"
         >
           JV
         </span>
         <span class="hidden sm:block">
-          <span class="block text-sm font-semibold leading-tight text-slate-900">
+          <span class="block text-sm font-semibold leading-tight text-slate-900 dark:text-slate-50">
             Jay Villarreal
           </span>
           <span
-            class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+            class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400"
           >
             Full-Stack Developer
           </span>
@@ -28,9 +35,14 @@
         @for (link of links; track link.href) {
           <a
             [href]="link.href"
-            class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            [class.is-active]="activeSection === link.href.slice(1)"
+            class="relative rounded-md px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 transition-colors hover:text-slate-900 dark:hover:text-slate-50 group"
           >
             {{ link.name }}
+            <!-- Línea animada -->
+            <span
+              class="absolute bottom-0 left-3 right-3 h-0.5 origin-left scale-x-0 bg-linear-to-r from-blue-600 to-indigo-500 transition-transform duration-300 ease-out group-hover:scale-x-100"
+            ></span>
           </a>
         }
       </nav>
@@ -42,7 +54,7 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-50"
         >
           <app-icon name="github" [size]="18"></app-icon>
         </a>
@@ -51,7 +63,7 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-50"
         >
           <app-icon name="linkedin" [size]="18"></app-icon>
         </a>
@@ -61,7 +73,7 @@
       <button
         type="button"
         (click)="toggleMenu()"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden"
         [attr.aria-expanded]="isMenuOpen"
         aria-controls="mobile-menu"
         [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
@@ -74,26 +86,29 @@
     <div
       id="mobile-menu"
       [class.hidden]="!isMenuOpen"
-      class="border-t border-slate-200 py-3 lg:hidden"
+      class="mt-2 rounded-2xl border border-slate-200/50 bg-white/95 p-3 shadow-lg backdrop-blur-md dark:border-slate-800/50 dark:bg-slate-900/95 lg:hidden transition-all duration-300"
     >
       <nav class="flex flex-col" aria-label="Navegación móvil">
         @for (link of links; track link.href) {
           <a
             [href]="link.href"
             (click)="closeMenu()"
-            class="rounded-md px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            [class.is-active]="activeSection === link.href.slice(1)"
+            class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-50"
           >
             {{ link.name }}
           </a>
         }
 
-        <div class="mt-3 flex items-center gap-2 border-t border-slate-200 pt-3">
+        <div
+          class="mt-3 flex items-center gap-2 border-t border-slate-200/60 dark:border-slate-800 pt-3"
+        >
           <a
             href="https://github.com/jaydanvilla"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-50"
           >
             <app-icon name="github" [size]="18"></app-icon>
           </a>
@@ -102,7 +117,7 @@
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-50"
           >
             <app-icon name="linkedin" [size]="18"></app-icon>
           </a>

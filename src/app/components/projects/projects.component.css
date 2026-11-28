@@ -1,3 +1,13 @@
 :host {
   display: block;
 }
+
+/* Suaviza las animaciones de las tarjetas */
+.premium-card {
+  will-change: transform, box-shadow;
+}
+
+/* Asegura que las imágenes no se deformen */
+img {
+  object-fit: cover;
+}

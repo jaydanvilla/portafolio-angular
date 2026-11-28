@@ -1,52 +1,141 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, sans-serif;
+/* 
+ * Desactivamos el validador de CSS del editor solo para esta línea 
+ * porque Tailwind v4 usa sintaxis propia.
+ */
+/* csslint ignore:start */
+/* stylelint-disable-next-line at-rule-no-unknown */
+@custom-variant dark (&:where(.dark, .dark *));
+/* csslint ignore:end */
+
+/* 1. Reemplazamos @theme por variables de CSS normales */
+:root {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    @apply bg-white font-sans text-slate-600 antialiased;
-  }
-
-  section[id] {
-    scroll-margin-top: 5rem;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply text-slate-900;
-  }
-
-  ::selection {
-    background-color: rgb(29 78 216 / 0.14);
-    color: #0f172a;
-  }
-
-  :focus-visible {
-    outline: 2px solid #2563eb;
-    outline-offset: 2px;
-  }
+/* 2. Reemplazamos @layer base por CSS normal */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+html.dark {
+  color-scheme: dark;
+}
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* 3. Reemplazamos @apply por propiedades CSS puras */
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #475569; /* text-slate-600 */
+  background-color: #f8fafc; /* bg-slate-50 */
+}
+
+html.dark body {
+  color: #cbd5e1; /* dark:text-slate-300 */
+  background-color: #020617; /* dark:bg-slate-950 */
+}
+
+/* ==========================================
+   FONDO PREMIUM PARA MODO CLARO (AZUL + AMARILLO)
+   ========================================== */
+html:not(.dark) body {
+  /* Base con gradiente muy suave */
+  background-color: #F8FAFC;
+  background-image: 
+    /* Nube Azul */
+    radial-gradient(circle at 10% 20%, rgba(186, 230, 253, 0.6) 0%, transparent 40%), 
+    /* Nube Amarilla */
+    radial-gradient(circle at 90% 80%, rgba(253, 230, 138, 0.5) 0%, transparent 40%), 
+    /* Base */
+    linear-gradient(135deg, #F0F9FF 0%, #F8FAFC 50%, #FFFBEB 100%);
+  background-attachment: fixed;
+}
+
+/* Patrón de puntitos sutiles sobre el fondo */
+html:not(.dark) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.15) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 65% 40%, rgba(0, 0, 0, 0.75) 15%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 65% 40%, rgba(0, 0, 0, 0.75) 15%, transparent 78%);
+}
+
+/* Asegurar transparencia en secciones para que se vea el fondo */
+html:not(.dark) main,
+html:not(.dark) section {
+  background-color: transparent;
+}
+
+/* ==========================================
+   NOTA: La regla del header fue eliminada 
+   para permitir que el navbar sea una píldora 
+   flotante y transparente.
+   ========================================== */
+
+/* Hovers y animaciones globales */
+html:not(.dark) a,
+html:not(.dark) button {
+  transition: all 300ms ease-in-out;
+}
+
+html:not(.dark) nav[aria-label] a {
+  position: relative;
+}
+
+html:not(.dark) nav[aria-label] a::after {
+  content: '';
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.25rem;
+  left: 0.75rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html:not(.dark) nav[aria-label] a:hover::after,
+html:not(.dark) nav[aria-label] a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Tarjetas Premium */
+html:not(.dark) .premium-card {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+}
+
+/* Colores Iconos de Tecnologías (Etiquetas del Hero) */
+html:not(.dark) .tech-icon[data-tech='code-xml'] { color: #dd0031; } /* Angular */
+html:not(.dark) .tech-icon[data-tech='server'] { color: #6db33f; } /* Spring */
+html:not(.dark) .tech-icon[data-tech='cpu'] { color: #68217a; } /* .NET */
+html:not(.dark) .tech-icon[data-tech='database'] { color: #0f6cbd; } /* SQL */
+
+/* Ajustes de scroll y tipografía */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+h1, h2, h3, h4 {
+  color: #0f172a;
+}
+
+html.dark h1, html.dark h2, html.dark h3, html.dark h4 {
+  color: #f8fafc;
+}
+
+/* Eliminar bordes no deseados en las secciones */
+section {
+  border: none !important;
 }

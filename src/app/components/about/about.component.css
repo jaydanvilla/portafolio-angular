@@ -1,3 +1,13 @@
 :host {
   display: block;
 }
+
+/* Evita que las palabras se corten feas en los bordes */
+p {
+  text-wrap: pretty;
+}
+
+/* Aseguramos que las transiciones de la tarjeta sean suaves */
+.premium-card {
+  will-change: transform, box-shadow;
+}

@@ -2,11 +2,142 @@
   display: block;
 }
 
+/* ==========================================
+   FONDO ANIMADO
+   ========================================== */
 .hero-glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60% 60% at 82% 8%, rgb(37 99 235 / 0.1), transparent 70%),
-    radial-gradient(50% 50% at 0% 100%, rgb(15 23 42 / 0.06), transparent 70%);
+    radial-gradient(60% 60% at 82% 8%, rgba(37, 99, 235, 0.12), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, rgba(15, 23, 42, 0.06), transparent 70%);
+  animation: pulse-glow 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+
+/* ==========================================
+   ANIMACIONES DE ENTRADA (Cascada)
+   ========================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clase base para todos los elementos animados */
+.hero-animate-1, .hero-animate-2, .hero-animate-3, 
+.hero-animate-4, .hero-animate-5, .hero-animate-6, 
+.hero-animate-7, .hero-animate-card {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Retrasos escalonados (Efecto cascada) */
+.hero-animate-1 { animation-delay: 0.1s; }
+.hero-animate-2 { animation-delay: 0.2s; }
+.hero-animate-3 { animation-delay: 0.3s; }
+.hero-animate-4 { animation-delay: 0.4s; }
+.hero-animate-5 { animation-delay: 0.5s; }
+.hero-animate-6 { animation-delay: 0.6s; }
+.hero-animate-7 { animation-delay: 0.7s; }
+
+/* La tarjeta de la derecha entra un poco más tarde y desde la derecha */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-animate-card {
+  animation-name: fadeInRight;
+  animation-delay: 0.4s; 
+  animation-duration: 1s;
+}
+
+/* ==========================================
+   EFECTO DE LAS CASILLAS DEL PERFIL
+   ========================================== */
+/* El HTML ya tiene las clases de Tailwind, pero aseguramos la fluidez */
+.profile-item-card {
+  will-change: transform;
+}
+
+/* Animación de flotación infinita para la tarjeta entera */
+.premium-card {
+  animation: float-card 6s ease-in-out infinite;
+}
+
+@keyframes float-card {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Hacemos que al pasar el mouse, la flotación se pause para que no maree */
+.premium-card:hover {
+  animation-play-state: paused;
+}
+
+/* ==========================================
+   EFECTO MÁQUINA DE ESCRIBIR (Typewriter)
+   ========================================== */
+
+.typewriter-text {
+  display: inline-block;
+  overflow: hidden;
+  border-right: 3px solid #2563eb; /* Cursor color índigo */
+  white-space: nowrap;
+  vertical-align: bottom;
+  /* Hereda el tamaño de letra del h1 (text-4xl, sm:text-5xl, etc) */
+  animation: 
+    typing 5s steps(14, end) infinite, /* steps(14) porque "Jay Villarreal" tiene 14 letras */
+    blink-caret .75s step-end infinite;
+}
+
+/* El cursor en modo oscuro */
+:host-context(.dark) .typewriter-text {
+  border-right-color: #60a5fa;
+}
+
+.typewriter-text::before {
+  content: attr(data-text);
+}
+
+/* Modo oscuro: cursor azul más claro */
+:host-context(.dark) .typewriter-text {
+  border-right-color: #60a5fa;
+}
+
+@keyframes typing {
+  0% { width: 0; }
+  40%, 60% { width: 100%; }
+  90%, 100% { width: 0; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: inherit; }
+}
+
+/* Ajuste para móviles */
+@media (max-width: 640px) {
+  .typewriter-text {
+    animation: 
+      typing 5s steps(14, end) infinite,
+      blink-caret .75s step-end infinite;
+  }
 }

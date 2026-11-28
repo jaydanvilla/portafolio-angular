@@ -4,15 +4,15 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'app-about',
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.css'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
 })
 export class AboutComponent {
   readonly aboutText =
-    'Desarrollador Full-Stack con experiencia comprobada en el sector financiero. Especializado en el diseño e implementación de soluciones robustas, seguras y escalables, con sólido dominio de Java (Spring Boot), C# (ASP.NET Core) y Angular. Experto en integración de sistemas legados y optimización de Bases de Datos Relacionales.';
+    'Ingeniero en Ciencias de la Computación con experiencia comprobada en el sector financiero (Banco de Machala). Me especializo en el diseño e implementación de soluciones robustas, seguras y escalables, con sólido dominio de Java (Spring Boot), C# (.NET 8) y Angular.';
 
   readonly aboutText2 =
-    'He trabajado integrando sistemas legados, optimizando consultas y construyendo interfaces con Angular. Mi enfoque combina Clean Architecture, buenas prácticas y mejora continua para entregar software mantenible y de alto rendimiento.';
+    'He trabajado integrando sistemas legados con tecnologías modernas, optimizando consultas y construyendo interfaces de usuario dinámicas. Mi enfoque combina Clean Architecture, patrones de diseño y mejora continua para entregar software mantenible y de alto rendimiento.';
 
   readonly quickInfo = [
     { icon: 'map-pin', label: 'Ubicación', value: 'Guayaquil, Ecuador' },
@@ -22,14 +22,8 @@ export class AboutComponent {
   ];
 
   readonly stack = [
-    'Java',
-    'Spring Boot',
-    'C# / .NET 8',
-    'Angular',
-    'SQL Server',
-    'PostgreSQL',
-    'TypeScript',
-    'Python',
+    'Java', 'Spring Boot', 'C# / .NET 8', 'Angular', 
+    'SQL Server', 'PostgreSQL', 'TypeScript', 'Python',
   ];
 
   readonly tools = ['Git', 'GitHub', 'GitLab', 'Azure', 'Docker', 'Postman', 'Swagger'];

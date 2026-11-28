@@ -1,3 +1,13 @@
 :host {
   display: block;
 }
+
+/* Asegura que los textos dentro de las píldoras se rompan de forma natural si son muy largos */
+span {
+  text-wrap: pretty;
+}
+
+/* Suaviza las animaciones de las tarjetas */
+.premium-card {
+  will-change: transform, box-shadow;
+}

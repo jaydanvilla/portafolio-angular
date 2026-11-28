@@ -3,12 +3,11 @@
   inset: 0;
   z-index: 9999;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  transition:
-    opacity 500ms ease,
-    visibility 500ms ease;
+  background: #f8fafc;
+  transition: opacity 700ms ease, visibility 700ms ease;
 }
 
 .loading-screen.is-hidden {
@@ -17,65 +16,105 @@
   pointer-events: none;
 }
 
-.loading-mark {
+/* Contenedor de los anillos y el logo */
+.loader-container {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: #0f172a;
+  width: 130px;
+  height: 130px;
+  margin-bottom: 20px;
+}
+
+/* Logo central */
+.loading-mark {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;           /* Evita que se deforme */
+  box-sizing: border-box;   /* Asegura que el padding/borde no alteren el tamaño */
+  border-radius: 18px;
+  background: #2563eb;
   color: #ffffff;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  box-shadow: 0 10px 30px -12px rgb(15 23 42 / 0.45);
-  animation: markPulse 1.8s ease-in-out infinite;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.5);
+  animation: pulse 2s ease-in-out infinite;
 }
 
-.loading-track {
-  width: 168px;
-  height: 3px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #e2e8f0;
+/* Anillos */
+.loader-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  box-sizing: border-box;
 }
 
-.loading-progress {
-  display: block;
-  width: 42%;
+.ring-1 {
+  width: 100%;
   height: 100%;
-  border-radius: inherit;
+  border-top-color: #2563eb;
+  border-right-color: #3b82f6;
+  animation: spin 1.2s linear infinite;
+}
+
+.ring-2 {
+  width: 75%;
+  height: 75%;
+  border-bottom-color: #60a5fa;
+  border-left-color: #93c5fd;
+  animation: spin 1.5s linear infinite reverse;
+}
+
+/* Texto inferior */
+.loading-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: #475569;
+  animation: fadeInOut 1.5s ease-in-out infinite;
+}
+
+/* --- MODO OSCURO --- */
+:host-context(.dark) .loading-screen {
+  background: #020617;
+}
+
+:host-context(.dark) .loading-mark {
   background: #1d4ed8;
-  animation: loadingSlide 1.2s ease-in-out infinite;
+  box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.6);
 }
 
-@keyframes loadingSlide {
-  0% {
-    transform: translateX(-110%);
-  }
-  100% {
-    transform: translateX(360%);
-  }
+:host-context(.dark) .loading-text {
+  color: #94a3b8;
 }
 
-@keyframes markPulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(0.96);
-  }
+/* --- ANIMACIONES --- */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Accesibilidad */
 @media (prefers-reduced-motion: reduce) {
-  .loading-mark,
-  .loading-progress {
+  .loader-ring, .loading-mark, .loading-text {
     animation: none;
-  }
-
-  .loading-progress {
-    width: 100%;
   }
 }

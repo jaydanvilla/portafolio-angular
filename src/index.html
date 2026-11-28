@@ -10,6 +10,24 @@
       content="Portafolio profesional de Jay Villarreal, Desarrollador Full-Stack especializado en Java (Spring Boot), C# (ASP.NET Core) y Angular."
     />
     <meta name="theme-color" content="#0f172a" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portafolio-theme');
+          var dark =
+            saved === 'dark' ||
+            (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          var themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) {
+            themeColor.setAttribute('content', dark ? '#020617' : '#f8fafc');
+          }
+        } catch (e) {
+          // Sin acceso a localStorage se mantiene el tema claro por defecto.
+        }
+      })();
+    </script>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
   </head>
   <body>

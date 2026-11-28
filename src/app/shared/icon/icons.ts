@@ -318,4 +318,23 @@ export const ICONS: Record<string, IconNode[]> = {
     { tag: 'line', attrs: { x1: '8', x2: '16', y1: '21', y2: '21' } },
     { tag: 'line', attrs: { x1: '12', x2: '12', y1: '17', y2: '21' } },
   ],
+  sun: [
+    { tag: 'circle', attrs: { cx: '12', cy: '12', r: '4' } },
+    { tag: 'path', attrs: { d: 'M12 2v2' } },
+    { tag: 'path', attrs: { d: 'M12 20v2' } },
+    { tag: 'path', attrs: { d: 'm4.93 4.93 1.41 1.41' } },
+    { tag: 'path', attrs: { d: 'm17.66 17.66 1.41 1.41' } },
+    { tag: 'path', attrs: { d: 'M2 12h2' } },
+    { tag: 'path', attrs: { d: 'M20 12h2' } },
+    { tag: 'path', attrs: { d: 'm6.34 17.66-1.41 1.41' } },
+    { tag: 'path', attrs: { d: 'm19.07 4.93-1.41 1.41' } },
+  ],
+  moon: [
+    {
+      tag: 'path',
+      attrs: {
+        d: 'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401',
+      },
+    },
+  ],
 };

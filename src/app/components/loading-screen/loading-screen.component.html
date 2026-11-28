@@ -5,17 +5,18 @@
   role="status"
   aria-live="polite"
 >
-  <div class="flex flex-col items-center">
+  <div class="loader-container">
+    <!-- Anillo exterior -->
+    <div class="loader-ring ring-1"></div>
+    <div class="loader-ring ring-2"></div>
+    
+    <!-- Logo central -->
     <div class="loading-mark">
       <span>JV</span>
     </div>
-
-    <div class="loading-track mt-6">
-      <span class="loading-progress"></span>
-    </div>
-
-    <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-600">
-      Cargando
-    </p>
   </div>
+
+  <p class="loading-text">
+    Cargando experiencia...
+  </p>
 </div>

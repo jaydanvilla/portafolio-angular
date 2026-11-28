@@ -5,6 +5,7 @@ import { AppComponent } from './app.component';
 
 // Componentes compartidos
 import { IconComponent } from './shared/icon/icon.component';
+import { ThemeToggleComponent } from './shared/theme-toggle/theme-toggle.component';
 import { LoadingScreenComponent } from './components/loading-screen/loading-screen.component';
 
 // Componentes del portafolio
@@ -23,6 +24,7 @@ import { FooterComponent } from './components/footer/footer.component';
   declarations: [
     AppComponent,
     IconComponent,
+    ThemeToggleComponent,
     LoadingScreenComponent,
     HeaderComponent,
     HeroComponent,

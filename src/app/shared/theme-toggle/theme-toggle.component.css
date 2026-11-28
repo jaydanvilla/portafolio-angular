@@ -1,0 +1,65 @@
+/* ==========================================
+   BOTÓN DE TEMA (Theme Toggle Premium)
+   ========================================== */
+
+/* Animación de flotación suave */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* --- Anillos Suaves --- */
+.ping-rings {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Anillo 1 */
+.ping-rings::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(59, 130, 246, 0.4); /* Azul clarito */
+  animation: ping-soft 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* Anillo 2 (más retrasado para dar efecto continuo) */
+.ping-rings::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(59, 130, 246, 0.4);
+  animation: ping-soft 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  animation-delay: 1.5s;
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  80%, 100% {
+    transform: scale(1.6); /* No crece tanto para que sea sutil */
+    opacity: 0;
+  }
+}
+
+/* Modo Oscuro: anillos azul más claro */
+html.dark .ping-rings::before,
+html.dark .ping-rings::after {
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+/* Hover */
+.theme-toggle-btn:hover {
+  transform: scale(1.08) translateY(-4px) !important;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.3) !important;
+}

@@ -1,3 +1,23 @@
-:host {
-  display: block;
+/* Animación de línea EXCLUSIVA para el navbar principal */
+header nav[aria-label] a {
+  position: relative;
+}
+
+header nav[aria-label] a::after {
+  content: '';
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0; /* Queda justo debajo del texto */
+  left: 0.75rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header nav[aria-label] a:hover::after,
+header nav[aria-label] a.is-active::after {
+  transform: scaleX(1);
 }

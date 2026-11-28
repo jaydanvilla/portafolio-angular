@@ -10,7 +10,7 @@ interface CourseGroup {
   selector: 'app-education',
   templateUrl: './education.component.html',
   styleUrls: ['./education.component.css'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
 })
 export class EducationComponent {
@@ -24,28 +24,28 @@ export class EducationComponent {
   readonly courseGroups: CourseGroup[] = [
     {
       icon: 'globe',
-      title: 'Universidad',
-      items: ['HTML5', 'CSS3'],
+      title: 'Fundamentos Académicos',
+      items: ['HTML5', 'CSS3', 'Algoritmos', 'Estructuras de Datos'],
     },
     {
       icon: 'code-xml',
-      title: 'Autodidacta',
-      items: ['Angular', 'Java + Spring Boot', 'C# + ASP.NET Core'],
+      title: 'Desarrollo Autodidacta',
+      items: ['Angular', 'Java + Spring Boot', 'C# + ASP.NET Core', 'Python (Django/FastAPI)'],
     },
     {
       icon: 'terminal',
-      title: 'Desarrollo',
-      items: ['JavaScript/TypeScript', 'Python (Django, FastAPI)'],
+      title: 'Lenguajes y Frameworks',
+      items: ['TypeScript', 'JavaScript', 'Vue', 'SQL (SQL Server/PostgreSQL)'],
     },
     {
       icon: 'wrench',
-      title: 'Herramientas',
-      items: ['Postman', 'Swagger'],
+      title: 'Herramientas y DevOps',
+      items: ['Git / GitHub / GitLab', 'Postman', 'Swagger', 'Docker (En curso)', 'Azure'],
     },
     {
       icon: 'git-branch',
-      title: 'Metodologías',
-      items: ['SCRUM y Metodologías Ágiles'],
+      title: 'Metodologías y Arquitectura',
+      items: ['SCRUM', 'Clean Architecture', 'Optimistic UI', 'APIs RESTful'],
     },
   ];
 }
