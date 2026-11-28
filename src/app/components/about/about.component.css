@@ -1,0 +1,36 @@
+/* Estilos adicionales para Sobre mí */
+
+/* Animación de entrada suave */
+section {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efecto hover en las tarjetas de información */
+.p-3 {
+  transition: all 0.3s ease;
+}
+
+.p-3:hover {
+  transform: translateX(5px);
+  background-color: #eff6ff;
+}
+
+/* Mejora la línea decorativa del título */
+.bg-blue-600 {
+  transition: width 0.3s ease;
+}
+
+h2:hover + div .bg-blue-600 {
+  width: 100px;
+}

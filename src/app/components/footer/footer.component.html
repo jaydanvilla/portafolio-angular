@@ -1,0 +1,64 @@
+<!-- Footer -->
+<footer class="bg-gray-900 text-white">
+  <div class="container mx-auto px-4 py-6">
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Columna 1: Información personal -->
+      <div class="text-center md:text-left">
+        <h3 class="text-lg font-bold mb-1">Jay Villarreal</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Full Stack Developer especializado en Angular, Spring Boot y bases de datos relacionales.
+        </p>
+      </div>
+
+      <!-- Columna 2: Enlaces rápidos -->
+      <div class="text-center md:text-left">
+        <h3 class="text-lg font-bold mb-1">Enlaces rápidos</h3>
+        <div class="flex flex-wrap justify-center md:justify-start gap-3">
+          <a *ngFor="let link of quickLinks" 
+             [href]="link.href" 
+             class="text-gray-400 hover:text-blue-400 text-sm transition">
+            {{ link.name }}
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna 3: Redes sociales -->
+      <div class="text-center md:text-left">
+        <h3 class="text-lg font-bold mb-1">Conéctate conmigo</h3>
+        <div class="flex justify-center md:justify-start gap-4">
+          <a href="https://github.com/jaydanvilla" 
+             target="_blank" 
+             class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition">
+            <i class="fab fa-github text-white"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/jacob-villarreal-27b2b5294/" 
+             target="_blank" 
+             class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+            <i class="fab fa-linkedin text-white"></i>
+          </a>
+          <a href="#contact" 
+             class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-700 transition">
+            <i class="fas fa-envelope text-white"></i>
+          </a>
+        </div>
+        <p class="text-gray-400 text-xs mt-2">
+          📍 Guayaquil, Ecuador | 💼 Disponible
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Línea divisoria -->
+    <div class="border-t border-gray-800 mt-5 pt-3 text-center">
+      <p class="text-gray-400 text-sm">
+        © {{ currentYear }} Jay Villarreal - Full Stack Developer
+      </p>
+      <p class="text-gray-500 text-xs mt-1">
+        Angular 21 + Tailwind CSS
+      </p>
+    </div>
+
+  </div>
+</footer>

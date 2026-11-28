@@ -1,0 +1,97 @@
+<!-- Sección Sobre mí -->
+<section id="about" class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    
+    <!-- Título de sección -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">
+        Sobre mí
+      </h2>
+      <div class="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
+      <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+        Conoce más sobre mi perfil profesional
+      </p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-12 items-start">
+      
+      <!-- Columna izquierda: Texto principal -->
+      <div class="flex-1">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">
+          👨‍💻 ¿Quién soy?
+        </h3>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          {{ aboutText }}
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          {{ aboutText2 }}
+                
+        <!-- Frase o lema -->
+        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg">
+          <p class="text-blue-800 italic">
+            "El código limpio, escalable y la mejora continua son mi filosofía de trabajo"
+          </p>
+        </div>
+
+        <!-- Botón de descarga de CV -->
+        <div class="mt-8">
+          <button 
+            (click)="downloadCV()"
+            class="px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition transform hover:scale-105 shadow-md flex items-center gap-2">
+            📄 Descargar mi CV (PDF)
+          </button>
+          <p class="text-xs text-gray-400 mt-2">
+            *Incluye mi experiencia, formación y proyectos
+          </p>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Datos rápidos -->
+      <div class="flex-1">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">
+          📋 Información rápida
+        </h3>
+        <div class="space-y-4">
+          <div *ngFor="let info of quickInfo" class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 bg-gray-50 rounded-lg">
+            <span class="font-semibold text-blue-600 min-w-[120px]">
+              {{ info.label }}:
+            </span>
+            <span class="text-gray-700">
+              {{ info.value }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Stack tecnológico destacado -->
+        <div class="mt-8">
+          <h4 class="text-lg font-semibold text-gray-800 mb-3">
+            🚀 Stack principal
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium">Angular</span>
+            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Spring Boot</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">PostgreSQL</span>
+            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium">TypeScript</span>
+            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Java</span>
+            <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-medium">Python</span>
+          </div>
+        </div>
+
+        <!-- Herramientas -->
+        <div class="mt-6">
+          <h4 class="text-lg font-semibold text-gray-800 mb-3">
+            🛠️ Herramientas
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Git & GitHub</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">VS Code</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Netlify</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Vercel</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Postman</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

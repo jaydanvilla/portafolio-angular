@@ -1,0 +1,87 @@
+<!-- Sección Proyectos -->
+<section id="projects" class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <!-- Título de sección -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Proyectos Destacados</h2>
+      <div class="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
+      <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Algunos de mis trabajos más recientes</p>
+    </div>
+
+    <!-- Grid de proyectos -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      <div
+        *ngFor="let project of projects"
+        class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group"
+      >
+        <!-- Imagen del proyecto con efecto hover -->
+        <div class="relative h-56 overflow-hidden">
+          <img 
+            [src]="project.image" 
+            [alt]="project.name" 
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+          >
+          <!-- Badge de destacado -->
+          <div
+            *ngIf="project.featured"
+            class="absolute top-4 right-4 bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg z-10"
+          >
+            ⭐ Destacado
+          </div>
+        </div>
+
+        <!-- Contenido del proyecto -->
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-800 mb-2">
+            {{ project.name }}
+          </h3>
+
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            {{ project.description }}
+          </p>
+
+          <!-- Tecnologías usadas -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span
+              *ngFor="let tech of project.techStack"
+              class="px-2 py-1 bg-gray-100 text-gray-700 rounded-md text-xs font-medium"
+            >
+              {{ tech }}
+            </span>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="flex gap-3">
+            <a
+              [href]="project.demoUrl"
+              target="_blank"
+              class="flex-1 text-center px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition transform hover:scale-105 flex items-center justify-center gap-2"
+            >
+              🌐 Ver Demo
+            </a>
+            <a
+              [href]="project.githubUrl"
+              target="_blank"
+              class="flex-1 text-center px-4 py-2 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-900 transition transform hover:scale-105 flex items-center justify-center gap-2"
+            >
+              <i class="fab fa-github text-white"></i>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enlace a GitHub -->
+    <div class="text-center mt-12">
+      <a
+        href="https://github.com/jaydanvilla"
+        target="_blank"
+        class="inline-flex items-center gap-2 px-6 py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-900 transition transform hover:scale-105"
+      >
+        <i class="fab fa-github text-white text-xl"></i>
+        Ver más en GitHub
+      </a>
+    </div>
+  </div>
+</section>

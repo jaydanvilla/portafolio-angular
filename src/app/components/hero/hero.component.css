@@ -1,0 +1,379 @@
+/* ============================================
+   HERO COMPONENT - EFECTOS PROFESIONALES
+   Efecto máquina de escribir + animaciones premium
+   ============================================ */
+
+/* ===== VARIABLES ===== */
+:root {
+  --cursor-color: #3b82f6;
+  --typing-speed: 2.5s;
+  --pause-time: 1s;
+}
+
+/* ===== ANIMACIÓN DE ENTRADA PRINCIPAL ===== */
+section {
+  animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== EFECTO MÁQUINA DE ESCRIBIR PARA EL NOMBRE ===== */
+h1 {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid var(--cursor-color);
+  width: 0;
+  animation: 
+    typingName 2s steps(30, end) forwards,
+    blinkCursor 0.75s step-end infinite;
+}
+
+@keyframes typingName {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+@keyframes blinkCursor {
+  0%, 100% { border-color: var(--cursor-color); }
+  50% { border-color: transparent; }
+}
+
+/* Responsive: ajustar máquina de escribir en móvil */
+@media (max-width: 768px) {
+  h1 {
+    white-space: normal;
+    border-right: none;
+    animation: fadeInUp 0.8s ease forwards;
+  }
+}
+
+/* ===== EFECTO DE ESCRITURA PARA EL TÍTULO ===== */
+.bg-gradient-to-r {
+  display: inline-block;
+  opacity: 0;
+  animation: fadeInUpScale 0.6s ease-out 2.2s forwards;
+}
+
+@keyframes fadeInUpScale {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== BADGE DE SALUDO CON GLOW ===== */
+.inline-flex:first-of-type {
+  animation: glowPulse 2s ease-in-out infinite, fadeSlideDown 0.5s ease forwards;
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== BADGES DE TECNOLOGÍA CON EFECTO GLASS ===== */
+.flex-wrap span {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  position: relative;
+  backdrop-filter: blur(4px);
+  animation: badgeFloatIn 0.5s ease-out backwards;
+}
+
+.flex-wrap span:nth-child(1) { animation-delay: 0.1s; }
+.flex-wrap span:nth-child(2) { animation-delay: 0.2s; }
+.flex-wrap span:nth-child(3) { animation-delay: 0.3s; }
+.flex-wrap span:nth-child(4) { animation-delay: 0.4s; }
+.flex-wrap span:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes badgeFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotateX(-15deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+.flex-wrap span:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.3);
+  border-color: #3b82f6;
+  background: white;
+}
+
+/* ===== DESCRIPCIÓN CON EFECTO DE REVELACIÓN ===== */
+p.text-gray-600 {
+  animation: revealText 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) 2.5s backwards;
+}
+
+@keyframes revealText {
+  from {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* ===== BOTONES CON EFECTO RIPPLE Y GLOW ===== */
+button, a {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  animation: buttonSlideUp 0.5s ease-out backwards;
+}
+
+button:nth-of-type(1) { animation-delay: 2.8s; }
+a:nth-of-type(1) { animation-delay: 3s; }
+a:nth-of-type(2) { animation-delay: 3.2s; }
+
+@keyframes buttonSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button::after, a::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+button:active::after, a:active::after {
+  width: 200px;
+  height: 200px;
+}
+
+button:hover, a:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+}
+
+/* ===== TARJETA DERECHA CON EFECTO 3D ===== */
+.relative.bg-white {
+  animation: card3DIn 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) 0.5s backwards;
+  transform-style: preserve-3d;
+}
+
+@keyframes card3DIn {
+  from {
+    opacity: 0;
+    transform: perspective(500px) rotateY(-15deg) translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(500px) rotateY(0) translateX(0);
+  }
+}
+
+.relative.bg-white:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== TARJETAS INTERNAS CON EFECTO GLASS ===== */
+.space-y-4 .flex {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideInStagger 0.5s ease-out backwards;
+}
+
+.space-y-4 .flex:nth-child(1) { animation-delay: 0.8s; }
+.space-y-4 .flex:nth-child(2) { animation-delay: 1s; }
+.space-y-4 .flex:nth-child(3) { animation-delay: 1.2s; }
+
+@keyframes slideInStagger {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.space-y-4 .flex:hover {
+  transform: translateX(8px) scale(1.02);
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+}
+
+/* ===== ÍCONO CENTRAL CON EFECTO DE LATIDO ===== */
+.w-20.h-20 {
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  animation: heartbeat 1.5s ease-in-out 1.5s;
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  35% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  55% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.w-20.h-20:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 35px -8px rgba(59, 130, 246, 0.5);
+}
+
+/* ===== PUNTO VERDE DISPONIBLE ===== */
+.animate-ping {
+  animation: pingPulse 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pingPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ===== FONDO CON GRADIENTE ANIMADO ===== */
+section {
+  background-size: 200% 200%;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards,
+             gradientDrift 20s ease infinite;
+}
+
+@keyframes gradientDrift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 100%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 0%;
+  }
+}
+
+/* ===== SCROLL REVEAL ===== */
+@media (prefers-reduced-motion: no-preference) {
+  section {
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .flex-wrap span:hover {
+    transform: none;
+  }
+  
+  .space-y-4 .flex:hover {
+    transform: none;
+  }
+  
+  .relative.bg-white {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  
+  .w-20.h-20 {
+    animation: none;
+  }
+  
+  button::after, a::after {
+    display: none;
+  }
+}
+
+/* Estilo para pre (por si hay código) */
+pre {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-size: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 640px) {
+  pre {
+    font-size: 0.65rem;
+    padding: 0.75rem;
+  }
+}
+
+/* Responsive: desactivar máquina de escribir en móvil */
+@media (max-width: 768px) {
+  h1 {
+    white-space: normal;
+    border-right: none;
+    animation: fadeInUp 0.8s ease forwards;
+    width: auto;
+  }
+}

@@ -1,0 +1,168 @@
+<!-- Sección Contacto -->
+<section id="contact" class="py-20 bg-gradient-to-br from-gray-900 to-gray-800">
+  <div class="container mx-auto px-4">
+    
+    <!-- Título de sección -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">
+        📬 Contacto
+      </h2>
+      <div class="w-20 h-1 bg-blue-500 mx-auto rounded-full"></div>
+      <p class="text-gray-300 mt-4 max-w-2xl mx-auto">
+        ¿Interesado en trabajar conmigo? Contáctame a través de mis redes profesionales
+      </p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-8 max-w-5xl mx-auto">
+      
+      <!-- Columna izquierda: Enlaces de contacto (sin círculos) -->
+      <div class="flex-1 space-y-4">
+        
+        <!-- GitHub -->
+        <div class="bg-white rounded-xl shadow-lg p-5 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-center justify-between flex-wrap gap-4">
+            <div class="flex items-center gap-4">
+              <i class="fab fa-github text-3xl text-gray-800"></i>
+              <div>
+                <h3 class="font-semibold text-gray-800">GitHub</h3>
+                <p class="text-sm text-gray-500">Repositorios y proyectos</p>
+              </div>
+            </div>
+            <a [href]="contactInfo.github" 
+               target="_blank"
+               class="px-5 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition font-medium">
+              Visitar →
+            </a>
+          </div>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="bg-white rounded-xl shadow-lg p-5 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-center justify-between flex-wrap gap-4">
+            <div class="flex items-center gap-4">
+              <i class="fab fa-linkedin text-3xl text-blue-700"></i>
+              <div>
+                <h3 class="font-semibold text-gray-800">LinkedIn</h3>
+                <p class="text-sm text-gray-500">Perfil profesional</p>
+              </div>
+            </div>
+            <a [href]="contactInfo.linkedin" 
+               target="_blank"
+               class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+              Conectar →
+            </a>
+          </div>
+        </div>
+
+        <!-- Ubicación -->
+        <div class="bg-white rounded-xl shadow-lg p-5 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-center gap-4">
+            <i class="fas fa-map-marker-alt text-3xl text-green-600"></i>
+            <div>
+              <h3 class="font-semibold text-gray-800">Ubicación</h3>
+              <p class="text-sm text-gray-500">{{ contactInfo.location }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="bg-white rounded-xl shadow-lg p-5 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-center gap-4">
+            <i class="fas fa-phone-alt text-3xl text-purple-600"></i>
+            <div>
+              <h3 class="font-semibold text-gray-800">Teléfono</h3>
+              <p class="text-sm text-gray-500">{{ contactInfo.phone }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email (disponible bajo solicitud) -->
+        <div class="bg-white rounded-xl shadow-lg p-5 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-center gap-4">
+            <i class="fas fa-envelope text-3xl text-red-500"></i>
+            <div>
+              <h3 class="font-semibold text-gray-800">Correo electrónico</h3>
+              <p class="text-sm text-gray-500">Disponible bajo solicitud</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Columna derecha: Motivación y disponibilidad -->
+      <div class="flex-1">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+          
+          <div class="text-center mb-6">
+            <div class="text-5xl mb-3">
+              🚀
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800">
+              ¿Listo para trabajar juntos?
+            </h3>
+            <p class="text-gray-600 mt-2">
+              Estoy abierto a nuevas oportunidades laborales, proyectos freelance o colaboraciones.
+            </p>
+          </div>
+          
+          <!-- Badges de disponibilidad -->
+          <div class="mb-6">
+            <p class="text-sm font-semibold text-gray-700 mb-3 text-center">📍 Modalidad de trabajo</p>
+            <div class="flex flex-wrap gap-3 justify-center">
+              <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-medium flex items-center gap-2">
+                🏠 Remoto
+              </span>
+              <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium flex items-center gap-2">
+                🏢 Híbrido
+              </span>
+              <span class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium flex items-center gap-2">
+                📍 Presencial (Guayaquil)
+              </span>
+            </div>
+          </div>
+
+          <!-- Badges de disponibilidad temporal -->
+          <div class="mb-6">
+            <p class="text-sm font-semibold text-gray-700 mb-3 text-center">⏰ Disponibilidad</p>
+            <div class="flex flex-wrap gap-3 justify-center">
+              <span class="px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">
+                ✅ Inmediata
+              </span>
+              <span class="px-4 py-2 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">
+                ⏳ Full Time
+              </span>
+              <span class="px-4 py-2 bg-cyan-100 text-cyan-700 rounded-full text-sm font-medium">
+                🔄 Part Time
+              </span>
+              <span class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm font-medium">
+                📄 Freelance
+              </span>
+            </div>
+          </div>
+
+          <!-- Stack principal resumido -->
+          <div class="mb-6">
+            <p class="text-sm font-semibold text-gray-700 mb-3 text-center">💻 Stack principal</p>
+            <div class="flex flex-wrap gap-2 justify-center">
+              <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">Angular</span>
+              <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">Spring Boot</span>
+              <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">PostgreSQL</span>
+              <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">TypeScript</span>
+              <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">Java</span>
+            </div>
+          </div>
+
+          <!-- Frase final -->
+          <div class="border-t border-gray-200 pt-5 text-center">
+            <p class="text-gray-500 italic text-sm">
+              "Transformando ideas en código funcional y escalable"
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

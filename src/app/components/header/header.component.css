@@ -1,0 +1,168 @@
+/* ============================================
+   HEADER COMPONENT - ANIMACIONES PROFESIONALES
+   ============================================ */
+
+/* ===== EFECTO GLASS EN EL HEADER ===== */
+header {
+  transition: all 0.3s ease;
+}
+
+/* ===== ANIMACIÓN DE ENTRADA PARA ENLACES ===== */
+.nav-link {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Línea inferior animada */
+.nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.nav-link:hover::before {
+  width: 70%;
+}
+
+.nav-link:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== EFECTO DE BRILLO EN HOVER ===== */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-link:hover::after {
+  left: 100%;
+}
+
+/* ===== ICONOS DE REDES SOCIALES ===== */
+.social-icon {
+  transition: all 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.social-icon:hover {
+  transform: translateY(-3px) scale(1.1);
+}
+
+.social-icon:hover i {
+  transform: scale(1.05);
+}
+
+/* ===== MENÚ MÓVIL - ENTRADA SUAVE ===== */
+.nav-mobile {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-mobile::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.08), transparent);
+  transition: width 0.3s ease;
+}
+
+.nav-mobile:hover::before {
+  width: 100%;
+}
+
+.nav-mobile:hover {
+  padding-left: 1.75rem;
+}
+
+/* ===== ANIMACIÓN DEL BOTÓN HAMBURGUESA ===== */
+button svg {
+  transition: all 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+button:hover svg {
+  transform: scale(1.1);
+}
+
+button:active svg {
+  transform: scale(0.95);
+}
+
+/* ===== ANIMACIÓN DE ENTRADA PARA EL HEADER ===== */
+header {
+  animation: slideDown 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== EFECTO DE SCROLL (cambia sombra al hacer scroll) ===== */
+header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== ANIMACIÓN DE ENLACE ACTIVO ===== */
+.nav-link.active::before {
+  width: 70%;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-link::before,
+  .nav-link::after {
+    display: none;
+  }
+  
+  header {
+    animation: slideDown 0.5s ease forwards;
+  }
+  
+  [class*="backdrop-blur"] {
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* ===== EFECTO DE CARGA ESCALONADA PARA ENLACES ===== */
+.nav-link {
+  animation: fadeInNav 0.4s ease backwards;
+}
+
+.nav-link:nth-child(1) { animation-delay: 0.05s; }
+.nav-link:nth-child(2) { animation-delay: 0.1s; }
+.nav-link:nth-child(3) { animation-delay: 0.15s; }
+.nav-link:nth-child(4) { animation-delay: 0.2s; }
+.nav-link:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes fadeInNav {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

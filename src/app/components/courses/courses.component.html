@@ -1,0 +1,70 @@
+<!-- Sección Cursos y Habilidades -->
+<section id="courses" class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    
+    <!-- Título de sección -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">
+        📚 Cursos y Habilidades
+      </h2>
+      <div class="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
+      <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+        Formación complementaria y habilidades blandas
+      </p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-8 max-w-5xl mx-auto">
+      
+      <!-- Columna izquierda: Cursos -->
+      <div class="flex-1">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center lg:text-left">
+          📖 Cursos destacados
+        </h3>
+        <div class="space-y-3">
+          <div *ngFor="let course of courses" 
+               class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">{{ course.icon }}</span>
+              <div>
+                <h4 class="font-semibold text-gray-800">{{ course.name }}</h4>
+                <span class="text-xs text-blue-600">{{ course.type }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Habilidades -->
+      <div class="flex-1">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center lg:text-left">
+          💡 Habilidades complementarias
+        </h3>
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <div class="flex flex-wrap gap-3">
+            <span *ngFor="let skill of skills" 
+                  class="px-3 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-medium hover:bg-blue-100 transition">
+              ✓ {{ skill }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Idiomas -->
+        <div class="mt-6 bg-white rounded-lg shadow-md p-6">
+          <h4 class="font-semibold text-gray-800 mb-3">🌍 Idiomas</h4>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-gray-700">Español</span>
+              <span class="text-sm text-green-600 font-medium">Nativo</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-gray-700">Inglés</span>
+              <span class="text-sm text-blue-600 font-medium">Comprensión lectora técnica</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
