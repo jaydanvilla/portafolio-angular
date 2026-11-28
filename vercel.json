@@ -1,7 +1,7 @@
 {
   "version": 2,
   "buildCommand": "ng build --configuration production",
-  "outputDirectory": "dist/portafolio-angular/browser",
+  "outputDirectory": "dist/portafolio-angular",
   "installCommand": "npm install",
   "framework": "angular",
   "rewrites": [
