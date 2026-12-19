@@ -1,0 +1,43 @@
+/* =====================================================================
+   SECCIÓN 1: HOST Y FLUJO GENERAL DEL LAYOUT PRINCIPAL (APP-ROOT)
+   ===================================================================== */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* =====================================================================
+   SECCIÓN 2: SEPARADORES SUTILES ENTRE SECCIONES DEL PORTAFOLIO
+   ===================================================================== */
+main > *:not(:last-child) {
+  position: relative;
+}
+
+main > *:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(99, 102, 241, 0.16) 30%,
+    rgba(59, 130, 246, 0.22) 50%,
+    rgba(6, 182, 212, 0.16) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+:host-context(html.dark) main > *:not(:last-child)::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(99, 102, 241, 0.2) 30%,
+    rgba(96, 165, 250, 0.25) 50%,
+    rgba(56, 189, 248, 0.2) 70%,
+    transparent 100%
+  );
+}

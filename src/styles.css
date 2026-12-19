@@ -9,14 +9,15 @@
 @custom-variant dark (&:where(.dark, .dark *));
 /* csslint ignore:end */
 
-/* 1. Reemplazamos @theme por variables de CSS normales */
+/* 1. Variables de fuente */
 :root {
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* 2. Reemplazamos @layer base por CSS normal */
+/* 2. Configuración base HTML */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
   color-scheme: light;
 }
@@ -25,7 +26,7 @@ html.dark {
   color-scheme: dark;
 }
 
-/* 3. Reemplazamos @apply por propiedades CSS puras */
+/* 3. Estilos base del Body */
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -43,14 +44,10 @@ html.dark body {
    FONDO PREMIUM PARA MODO CLARO (AZUL + AMARILLO)
    ========================================== */
 html:not(.dark) body {
-  /* Base con gradiente muy suave */
   background-color: #F8FAFC;
   background-image: 
-    /* Nube Azul */
     radial-gradient(circle at 10% 20%, rgba(186, 230, 253, 0.6) 0%, transparent 40%), 
-    /* Nube Amarilla */
     radial-gradient(circle at 90% 80%, rgba(253, 230, 138, 0.5) 0%, transparent 40%), 
-    /* Base */
     linear-gradient(135deg, #F0F9FF 0%, #F8FAFC 50%, #FFFBEB 100%);
   background-attachment: fixed;
 }
@@ -73,12 +70,6 @@ html:not(.dark) main,
 html:not(.dark) section {
   background-color: transparent;
 }
-
-/* ==========================================
-   NOTA: La regla del header fue eliminada 
-   para permitir que el navbar sea una píldora 
-   flotante y transparente.
-   ========================================== */
 
 /* Hovers y animaciones globales */
 html:not(.dark) a,
@@ -124,7 +115,7 @@ html:not(.dark) .tech-icon[data-tech='database'] { color: #0f6cbd; } /* SQL */
 
 /* Ajustes de scroll y tipografía */
 section[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 h1, h2, h3, h4 {
@@ -135,7 +126,93 @@ html.dark h1, html.dark h2, html.dark h3, html.dark h4 {
   color: #f8fafc;
 }
 
-/* Eliminar bordes no deseados en las secciones */
+/* ==========================================
+   LIENZO CONTINUO CON CUADRÍCULA GLOBAL SIN CORTES ENTRE SECCIONES
+   ========================================== */
 section {
   border: none !important;
+  box-shadow: none !important;
+}
+
+.hero-section,
+.about-section,
+.experience-section,
+.technologies-section,
+.portfolio-section,
+.education-section,
+.inprogress-section,
+.contact-section {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+main > *::before,
+main > *::after {
+  display: none !important;
+}
+
+/* Cuadrícula arquitectónica continua en Modo Claro (combinada con tu fondo azul + amarillo) */
+html:not(.dark) body {
+  background-color: #F8FAFC;
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 10% 20%, rgba(186, 230, 253, 0.6) 0%, transparent 40%), 
+    radial-gradient(circle at 90% 80%, rgba(253, 230, 138, 0.5) 0%, transparent 40%), 
+    linear-gradient(135deg, #F0F9FF 0%, #F8FAFC 50%, #FFFBEB 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Cuadrícula arquitectónica continua en Modo Oscuro */
+html.dark body {
+  background-color: #020617;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08), transparent 60%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  background-attachment: fixed;
+}
+
+
+/* ==========================================
+   BARRA DE DESPLAZAMIENTO (SCROLLBAR) EJECUTIVA
+   ========================================== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #020617;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4f46e5 0%, #2563eb 55%, #06b6d4 100%);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #4338ca 0%, #1d4ed8 55%, #0891b2 100%);
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+
+html:not(.dark) {
+  scrollbar-width: thin;
+  scrollbar-color: #3b82f6 #f1f5f9;
+}
+
+html.dark {
+  scrollbar-width: thin;
+  scrollbar-color: #3b82f6 #020617;
 }

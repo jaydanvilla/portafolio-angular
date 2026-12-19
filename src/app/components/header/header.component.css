@@ -1,13 +1,30 @@
+/* =====================================================================
+   SECCIÓN 1: HOST Y RESALTADO ACTIVO DE NAVEGACIÓN (.IS-ACTIVE)
+   ===================================================================== */
 :host {
   display: block;
 }
 
-#mobile-menu {
-  transform-origin: top center;
-  animation: slideDown 0.3s ease-out forwards;
+.nav-link.is-active {
+  color: #4f46e5;
+  background-color: rgba(255, 255, 255, 0.55);
 }
 
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+:host-context(html.dark) .nav-link.is-active {
+  color: #60a5fa;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link.is-active .nav-indicator {
+  transform: scaleX(1);
+}
+
+.mobile-nav-link.is-active {
+  color: #4f46e5;
+  background-color: rgba(79, 70, 229, 0.08);
+}
+
+:host-context(html.dark) .mobile-nav-link.is-active {
+  color: #60a5fa;
+  background-color: rgba(59, 130, 246, 0.12);
 }

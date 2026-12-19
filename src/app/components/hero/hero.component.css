@@ -1,143 +1,191 @@
+/* =====================================================================
+   SECCIÓN 1: HOST, MALLA ARQUITECTÓNICA & ROL CON DEGRADADO ANIMADO
+   ===================================================================== */
 :host {
   display: block;
 }
 
-/* ==========================================
-   FONDO ANIMADO
-   ========================================== */
-.hero-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 60% at 82% 8%, rgba(37, 99, 235, 0.12), transparent 70%),
-    radial-gradient(50% 50% at 0% 100%, rgba(15, 23, 42, 0.06), transparent 70%);
-  animation: pulse-glow 8s ease-in-out infinite alternate;
+:host-context(html:not(.dark)) .hero-section {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-@keyframes pulse-glow {
-  0% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(1.15); opacity: 1; }
+:host-context(html.dark) .hero-section {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* ==========================================
-   ANIMACIONES DE ENTRADA (Cascada)
-   ========================================== */
-@keyframes fadeInUp {
+@keyframes roleGradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-role-gradient {
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 45%, #06b6d4 75%, #4f46e5 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: roleGradientShift 5s ease infinite;
+}
+
+:host-context(html.dark) .hero-role-gradient {
+  background: linear-gradient(135deg, #818cf8 0%, #60a5fa 45%, #38bdf8 75%, #818cf8 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: roleGradientShift 5s ease infinite;
+}
+
+/* =====================================================================
+   SECCIÓN 2: ANIMACIONES ESCALONADAS & TYPEWRITER DE "JAY VILLARREAL"
+   ===================================================================== */
+@keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-/* Clase base para todos los elementos animados */
-.hero-animate-1, .hero-animate-2, .hero-animate-3, 
-.hero-animate-4, .hero-animate-5, .hero-animate-6, 
-.hero-animate-7, .hero-animate-card {
-  opacity: 0;
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+.hero-animate-1 { animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+.hero-animate-2 { animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.hero-animate-3 { animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+.hero-animate-4 { animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both; }
+.hero-animate-5 { animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both; }
+.hero-animate-6 { animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both; }
+.hero-animate-7 { animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both; }
+.hero-animate-card { animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
 
-/* Retrasos escalonados (Efecto cascada) */
-.hero-animate-1 { animation-delay: 0.1s; }
-.hero-animate-2 { animation-delay: 0.2s; }
-.hero-animate-3 { animation-delay: 0.3s; }
-.hero-animate-4 { animation-delay: 0.4s; }
-.hero-animate-5 { animation-delay: 0.5s; }
-.hero-animate-6 { animation-delay: 0.6s; }
-.hero-animate-7 { animation-delay: 0.7s; }
-
-/* La tarjeta de la derecha entra un poco más tarde y desde la derecha */
-@keyframes fadeInRight {
+@keyframes typingReveal {
   from {
-    opacity: 0;
-    transform: translateX(30px);
+    max-width: 0;
   }
   to {
-    opacity: 1;
-    transform: translateX(0);
+    max-width: 100%;
   }
 }
 
-.hero-animate-card {
-  animation-name: fadeInRight;
-  animation-delay: 0.4s; 
-  animation-duration: 1s;
+@keyframes cursorBlink {
+  0%, 49% {
+    border-color: #4f46e5;
+  }
+  50%, 100% {
+    border-color: transparent;
+  }
 }
-
-/* ==========================================
-   EFECTO DE LAS CASILLAS DEL PERFIL
-   ========================================== */
-/* El HTML ya tiene las clases de Tailwind, pero aseguramos la fluidez */
-.profile-item-card {
-  will-change: transform;
-}
-
-/* Animación de flotación infinita para la tarjeta entera */
-.premium-card {
-  animation: float-card 6s ease-in-out infinite;
-}
-
-@keyframes float-card {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-/* Hacemos que al pasar el mouse, la flotación se pause para que no maree */
-.premium-card:hover {
-  animation-play-state: paused;
-}
-
-/* ==========================================
-   EFECTO MÁQUINA DE ESCRIBIR (Typewriter)
-   ========================================== */
 
 .typewriter-text {
-  display: inline-block;
-  overflow: hidden;
-  border-right: 3px solid #2563eb; /* Cursor color índigo */
-  white-space: nowrap;
-  vertical-align: bottom;
-  /* Hereda el tamaño de letra del h1 (text-4xl, sm:text-5xl, etc) */
-  animation: 
-    typing 5s steps(14, end) infinite, /* steps(14) porque "Jay Villarreal" tiene 14 letras */
-    blink-caret .75s step-end infinite;
-}
-
-/* El cursor en modo oscuro */
-:host-context(.dark) .typewriter-text {
-  border-right-color: #60a5fa;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
 }
 
 .typewriter-text::before {
   content: attr(data-text);
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 0;
+  padding-right: 6px;
+  border-right: 3.5px solid #4f46e5;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    typingReveal 1.6s steps(14, end) 0.25s forwards,
+    cursorBlink 0.85s step-end infinite;
 }
 
-/* Modo oscuro: cursor azul más claro */
-:host-context(.dark) .typewriter-text {
+:host-context(html.dark) .typewriter-text::before {
   border-right-color: #60a5fa;
+  background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 55%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@keyframes typing {
-  0% { width: 0; }
-  40%, 60% { width: 100%; }
-  90%, 100% { width: 0; }
+
+/* =====================================================================
+   SECCIÓN 3: HAZ LUMINOSO SUPERIOR EN TARJETA DE PERFIL & BOTÓN SHIMMER
+   ===================================================================== */
+@keyframes heroBeamSlide {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
-@keyframes blink-caret {
-  from, to { border-color: transparent; }
-  50% { border-color: inherit; }
+.card-top-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(99, 102, 241, 0.4) 25%,
+    #3b82f6 50%,
+    rgba(6, 182, 212, 0.4) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: heroBeamSlide 3.5s linear infinite;
 }
 
-/* Ajuste para móviles */
+.premium-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+}
+
+:host-context(html:not(.dark)) .premium-card:hover {
+  box-shadow: 0 24px 48px -12px rgba(79, 70, 229, 0.16),
+              0 8px 20px -6px rgba(15, 23, 42, 0.08);
+}
+
+:host-context(html.dark) .premium-card:hover {
+  box-shadow: 0 24px 52px -12px rgba(0, 0, 0, 0.85),
+              0 0 28px -6px rgba(59, 130, 246, 0.25);
+}
+
+@keyframes heroBtnShine {
+  0% { left: -110%; }
+  45%, 100% { left: 170%; }
+}
+
+.btn-hero-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-hero-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-22deg);
+  animation: heroBtnShine 4s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   SECCIÓN 4: AJUSTES RESPONSIVE PARA DISPOSITIVOS MÓVILES
+   ===================================================================== */
 @media (max-width: 640px) {
-  .typewriter-text {
-    animation: 
-      typing 5s steps(14, end) infinite,
-      blink-caret .75s step-end infinite;
+  .premium-card:hover,
+  .profile-item-card:hover {
+    transform: none;
   }
 }

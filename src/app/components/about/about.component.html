@@ -1,75 +1,128 @@
-<section id="about" class="py-20 sm:py-24 transition-colors duration-300">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    
-    <!-- Encabezado -->
-    <div class="mx-auto mb-14 max-w-2xl text-center">
-      <span class="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-600 dark:text-blue-400">Perfil</span>
-      <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">Sobre mí</h2>
-      <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        Conoce más sobre mi trayectoria y enfoque profesional.
+<!-- =====================================================================
+     SECCIÓN: PERFIL PROFESIONAL Y SOBRE MÍ (ABOUT)
+     ===================================================================== -->
+<section id="about" class="about-section relative py-20 sm:py-28 transition-colors duration-300">
+
+  <!-- Luces ambientales decorativas de fondo -->
+  <div class="pointer-events-none absolute -top-24 left-1/3 h-80 w-140 -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[110px] dark:bg-blue-500/15"></div>
+  <div class="pointer-events-none absolute bottom-12 right-12 h-64 w-64 rounded-full bg-cyan-500/10 blur-[95px] dark:bg-indigo-500/10"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+
+    <!-- ===================================================================
+         SECCIÓN 1: ENCABEZADO EDITORIAL DE PERFIL
+         =================================================================== -->
+    <div class="mx-auto mb-16 max-w-2xl text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-white/80 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-indigo-600 shadow-xs backdrop-blur-md dark:border-blue-400/30 dark:bg-slate-900/80 dark:text-blue-400">
+        <span class="led-pulse-indigo h-2 w-2 rounded-full bg-indigo-600 dark:bg-blue-400"></span>
+        Perfil Profesional
+      </div>
+
+      <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl">
+        Sobre <span class="title-gradient-text">mí</span>
+      </h2>
+
+      <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-linear-to-r from-indigo-600 via-blue-500 to-cyan-400"></div>
+
+      <p class="mt-5 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+        Conoce más sobre mi trayectoria, arquitectura de trabajo y enfoque en desarrollo Full-Stack.
       </p>
     </div>
 
-    <div class="grid gap-10 lg:grid-cols-5">
-      <!-- Texto principal -->
-      <div class="lg:col-span-3">
-        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">Perfil profesional</h3>
+    <!-- ===================================================================
+         SECCIÓN 2: CONTENIDO PRINCIPAL & FICHA DE INFORMACIÓN RÁPIDA
+         =================================================================== -->
+    <div class="grid items-start gap-10 lg:grid-cols-12">
 
-        <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          {{ aboutText }}
-        </p>
-        <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          {{ aboutText2 }}
-        </p>
+      <!-- Columna Izquierda: Biografía, Filosofía & Descarga de CV (7 cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="rounded-3xl border border-slate-200/90 bg-white/90 p-7 sm:p-8 shadow-md backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/85">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-blue-400 mb-3">
+            <span class="h-1.5 w-1.5 rounded-full bg-indigo-600 dark:bg-blue-400"></span>
+            Trayectoria & Enfoque
+          </div>
 
-        <!-- Cita -->
-        <div class="mt-6 rounded-r-lg border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-slate-800/50 p-5">
-          <p class="text-sm italic leading-relaxed text-slate-700 dark:text-slate-300">
-            "El código limpio, escalable y la mejora continua son mi filosofía de trabajo."
+          <h3 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
+            Construyendo soluciones web escalables
+          </h3>
+
+          <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            {{ aboutText }}
           </p>
-        </div>
-
-        <!-- Botón CV -->
-        <div class="mt-8">
-          <button
-            type="button"
-            (click)="downloadCV()"
-            class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-blue-700 hover:shadow-md hover:-translate-y-0.5"
-          >
-            <app-icon name="download" [size]="17"></app-icon>
-            Descargar CV (PDF)
-          </button>
-          <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
-            Incluye experiencia, formación y datos de contacto.
+          <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            {{ aboutText2 }}
           </p>
+
+          <!-- Cita Destacada Estilo Manifiesto -->
+          <div class="mt-7 rounded-2xl border border-indigo-500/20 border-l-4 border-l-indigo-600 bg-indigo-500/6 p-5 dark:border-blue-400/20 dark:border-l-blue-400 dark:bg-slate-950/70">
+            <p class="text-sm font-medium italic leading-relaxed text-slate-800 dark:text-slate-200">
+              "El código limpio, escalable y la mejora continua son mi filosofía de trabajo."
+            </p>
+          </div>
+
+          <!-- Acción Principal: Descargar CV -->
+          <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <button
+              type="button"
+              (click)="downloadCV()"
+              class="btn-cv-shimmer inline-flex items-center justify-center gap-2.5 rounded-xl bg-linear-to-r from-blue-600 via-indigo-600 to-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-600/35 cursor-pointer"
+            >
+              <app-icon name="download" [size]="17"></app-icon>
+              <span>Descargar CV (PDF)</span>
+            </button>
+
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+              Incluye experiencia, formación y contacto directo.
+            </span>
+          </div>
         </div>
       </div>
 
-      <!-- Información rápida (Tarjeta Premium) -->
-      <div class="lg:col-span-2">
-        <div class="premium-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-6 shadow-sm transition-all duration-500 hover:shadow-xl hover:-translate-y-1">
-          <h3 class="text-base font-bold text-slate-900 dark:text-slate-50">Información rápida</h3>
+      <!-- Columna Derecha: Ficha Ejecutiva de Información Rápida (5 cols) -->
+      <div class="lg:col-span-5">
+        <div class="premium-card group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 p-6 sm:p-7 shadow-lg backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-indigo-500/50 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-blue-400/50">
 
-          <div class="mt-4 space-y-4">
+          <!-- Haz luminoso superior -->
+          <div class="card-top-beam absolute inset-x-0 top-0 h-0.75"></div>
+
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
+              Información rápida
+            </h3>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Disponible
+            </span>
+          </div>
+
+          <!-- Datos Clave -->
+          <div class="mt-5 space-y-3.5">
             @for (info of quickInfo; track info.label) {
-              <div class="group flex items-start gap-3">
-                <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100 transition-colors group-hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-500/20 dark:group-hover:bg-indigo-500/20">
-                  <app-icon [name]="info.icon" [size]="16"></app-icon>
+              <div class="info-row group/item flex items-center gap-3.5 rounded-2xl border border-slate-100 bg-slate-50/70 p-3 transition-all duration-200 hover:border-indigo-300/70 hover:bg-indigo-50/40 dark:border-slate-800/90 dark:bg-slate-950/60 dark:hover:border-blue-500/40 dark:hover:bg-slate-800/60">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600/10 text-indigo-600 ring-1 ring-indigo-500/20 transition-transform duration-200 group-hover/item:scale-105 dark:bg-blue-500/15 dark:text-blue-400 dark:ring-blue-400/25">
+                  <app-icon [name]="info.icon" [size]="17"></app-icon>
                 </span>
-                <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{{ info.label }}</p>
-                  <p class="text-sm font-medium text-slate-900 dark:text-slate-200">{{ info.value }}</p>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                    {{ info.label }}
+                  </p>
+                  <p class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                    {{ info.value }}
+                  </p>
                 </div>
               </div>
             }
           </div>
 
-          <!-- Stack -->
-          <div class="mt-6 border-t border-slate-200 dark:border-slate-800 pt-5">
-            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Stack principal</h4>
-            <div class="mt-3 flex flex-wrap gap-2">
+          <!-- Stack Principal -->
+          <div class="mt-6 border-t border-slate-200/80 pt-5 dark:border-slate-800">
+            <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+              Stack principal
+            </h4>
+            <div class="mt-3 flex flex-wrap gap-1.5">
               @for (tech of stack; track tech) {
-                <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-blue-500/50 dark:hover:bg-blue-500/10 dark:hover:text-blue-400">
+                <span class="tech-pill inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs transition-all duration-200 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:border-blue-400/60 dark:hover:bg-blue-500/15 dark:hover:text-blue-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-indigo-500 dark:bg-blue-400"></span>
                   {{ tech }}
                 </span>
               }
@@ -77,18 +130,23 @@
           </div>
 
           <!-- Herramientas -->
-          <div class="mt-5 border-t border-slate-200 dark:border-slate-800 pt-5">
-            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Herramientas</h4>
-            <div class="mt-3 flex flex-wrap gap-2">
+          <div class="mt-5 border-t border-slate-200/80 pt-5 dark:border-slate-800">
+            <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+              Herramientas & Ecosistema
+            </h4>
+            <div class="mt-3 flex flex-wrap gap-1.5">
               @for (tool of tools; track tool) {
-                <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-blue-500/50 dark:hover:bg-blue-500/10 dark:hover:text-blue-400">
+                <span class="tech-pill inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs transition-all duration-200 hover:border-cyan-400 hover:bg-cyan-50/70 hover:text-cyan-800 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-500 dark:bg-cyan-400"></span>
                   {{ tool }}
                 </span>
               }
             </div>
           </div>
+
         </div>
       </div>
+
     </div>
   </div>
 </section>
